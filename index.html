@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adexora Reward</title>
+  <script src="https://adexora.com/cdn/ads.js?id=459"></script>
+</head>
+<body style="text-align:center; margin-top:80px; font-family:sans-serif;">
+  <h2>🎁 Watch Ad & Earn Reward</h2>
+  <button onclick="showAd()" style="padding:10px 20px; font-size:16px;">Show Ad</button>
+  <p id="msg"></p>
+
+  <script>
+    async function showAd() {
+      document.getElementById('msg').innerText = 'Loading ad...';
+      try {
+        await window.showAdexora();
+        document.getElementById('msg').innerText = '✅ Ad watched successfully! Reward granted.';
+      } catch (e) {
+        document.getElementById('msg').innerText = '❌ Failed to show ad.';
+        console.error(e);
+      }
+    }
+  </script>
+</body>
+</html>
